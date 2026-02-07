@@ -1,0 +1,256 @@
+{
+  "info": {
+    "name": "Sistem Poliklinik - Technical Test DKM",
+    "description": "Collection untuk testing REST API Sistem Poliklinik",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Pasien API",
+      "item": [
+        {
+          "name": "Get All Pasien Data (JOIN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pasien with Date Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien?tgl_dari=2024-01-01&tgl_sampai=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien"],
+              "query": [
+                {
+                  "key": "tgl_dari",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "tgl_sampai",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pasien by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien?nama_pasien=iwan",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien"],
+              "query": [
+                {
+                  "key": "nama_pasien",
+                  "value": "iwan"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pasien by Doctor Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien?nama_dokter=angga",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien"],
+              "query": [
+                {
+                  "key": "nama_dokter",
+                  "value": "angga"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pasien with All Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien?tgl_dari=2024-01-01&tgl_sampai=2024-12-31&nama_pasien=iwan&nama_dokter=angga",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien"],
+              "query": [
+                {
+                  "key": "tgl_dari",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "tgl_sampai",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "nama_pasien",
+                  "value": "iwan"
+                },
+                {
+                  "key": "nama_dokter",
+                  "value": "angga"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Pasien",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"no_rekam_medis\": \"006\",\n  \"nama_pasien\": \"Test Pasien Baru\",\n  \"NIK\": \"6789012345678901\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pasien",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Pasien",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien/001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien", "001"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Pasien",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_pasien\": \"Iwan Setiawan Updated\",\n  \"NIK\": \"1234567890123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pasien/001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien", "001"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Pasien",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien/006",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien", "006"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Statistik Dokter API",
+      "item": [
+        {
+          "name": "Get All Doctor Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien/statistik-dokter",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien", "statistik-dokter"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Statistics with Date Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien/statistik-dokter?tgl_dari=2024-01-01&tgl_sampai=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien", "statistik-dokter"],
+              "query": [
+                {
+                  "key": "tgl_dari",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "tgl_sampai",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Statistics by Doctor Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pasien/statistik-dokter?nama_dokter=sarah",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pasien", "statistik-dokter"],
+              "query": [
+                {
+                  "key": "nama_dokter",
+                  "value": "sarah"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
